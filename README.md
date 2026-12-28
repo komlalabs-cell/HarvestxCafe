@@ -1,3 +1,4 @@
-# Harvest Café × Kitchen
+# Harvest Cafe x Kitchen · Imphal
 
-Responsive menu and AR prototype for Imphal. See GUIDE.md for local setup, staff roles and test procedures.
+Responsive menu, table ordering, station displays and manager tools. Deployment target: Komla Labs / harvestxcafe.
+
