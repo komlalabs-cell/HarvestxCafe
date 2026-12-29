@@ -42,7 +42,7 @@ async function refresh(force=false){
  if(changed){toast('#'+changed.num+' · '+Object.entries(changed.jobs).map(([s,j])=>s+' '+j.state).join(' · '));navigator.vibrate?.(160)}
  }
  if(force||!old||old.rev!==d.rev||old.role!==d.role||JSON.stringify([old.orders,old.ledger])!==JSON.stringify([d.orders,d.ledger])) render()
- if(!old&&find(q.get('dish')))dish(q.get('dish'))
+ if(!old&&find(q.get('dish')))dish(q.get('dish'),true)
  }catch(e){$('#offline').hidden=false;if(!data&&!staff&&localStorage.harvestMenu){data=JSON.parse(localStorage.harvestMenu);data.open=false;render()}else if(!data)main.innerHTML='<div class="center">Unable to load. '+btn('Retry','refresh')+'</div>';console.error(e)}
 }
 async function act(action,payload,done){
@@ -52,25 +52,25 @@ async function act(action,payload,done){
 }
 function menu(){
  const parents=[...new Set(data.groups.map(g=>g.parent))],cur=data.groups.find(g=>g.id===group)||data.groups[0]
- return '<section class="paper" id="menu"><h2>❧　The Menu　☙</h2><div class="tabs">'+parents.map(p=>btn(E(p),'group',data.groups.find(g=>g.parent===p).id,p===cur.parent?'on':'plain')).join('')+'</div><div class="tabs sub">'+data.groups.filter(g=>g.parent===cur.parent).map(g=>btn(E(g.name),'group',g.id,cur.id===g.id?'on':'plain')).join('')+'</div><div class="dishes">'+data.items.filter(i=>i.group===cur.id).map(i=>'<article>'+btn('<span>'+E(i.name)+'</span><em></em>'+money(i.price)+'<small>'+E(i.desc)+'</small>','dish',i.id,'dish')+(i.model?btn('◇ AR','ar',i.id,'mini')+btn('QR','itemqr',i.id,'mini desktop'):'')+(i.available?btn('+','add',i.id,'plus'):'<small>Sold out</small>')+'</article>').join('')+'</div><p class="fine">Prices in INR · '+data.tax+'% tax extra · Please tell us about allergies before ordering.</p></section>'
+ return '<section class="paper" id="menu"><h2>❧　The Menu　☙</h2><div class="how">Tap 3D / AR or scan a dish code with your phone camera. <a href="/menu.html">Print menu ↗</a></div><div class="tabs">'+parents.map(p=>btn(E(p),'group',data.groups.find(g=>g.parent===p).id,p===cur.parent?'on':'plain')).join('')+'</div><div class="tabs sub">'+data.groups.filter(g=>g.parent===cur.parent).map(g=>btn(E(g.name),'group',g.id,cur.id===g.id?'on':'plain')).join('')+'</div><div class="dishes">'+data.items.filter(i=>i.group===cur.id).map(i=>'<article>'+btn('<span>'+E(i.name)+'</span><em></em>'+money(i.price)+'<small>'+E(i.desc)+'</small>','dish',i.id,'dish')+(i.model?'<div class=scan>'+btn('3D / AR','ar',i.id,'mini')+btn(qr(dishURL(i))+'<small>Scan to view</small>','itemqr',i.id,'code')+'</div>':'')+(i.available?btn('+','add',i.id,'plus'):'<small>Sold out</small>')+'</article>').join('')+'</div><p class="fine">Prices in INR · '+data.tax+'% tax extra · Please tell us about allergies before ordering.</p></section>'
 }
-function showcase(){return '<section class="gallery"><h2>Explore in 3D</h2><div class="showcase">'+Object.keys(guides).map(find).filter(i=>i?.model).map(i=>btn('<img src="'+E(i.photo)+'" alt=""><span>'+E(i.name)+'<small>Layers · 3D · AR　↗</small></span>','dish',i.id,'sample')).join('')+'</div></section>'}
+function showcase(){return '<section class="gallery"><h2>Explore in 3D</h2><div class="showcase">'+Object.keys(guides).map(find).filter(i=>i?.model).map(i=>btn('<img src="'+E(i.photo)+'" alt=""><span>'+E(i.name)+'<small>View in 3D & AR　↗</small></span>','ar',i.id,'sample')).join('')+'</div></section>'}
 function home(){
  let i=data.items.find(x=>x.special&&x.available),t=table()
- return (t?'<div class="compact">'+logo+'<p>'+E(t.name)+' · '+E(t.zone)+'</p></div>':'<section class="hero"><div>'+logo+'<p>IMPHAL · MANIPUR</p><a class="button" href="#menu">View menu　↓</a>'+btn('Order for pickup or delivery　↗','remote','','plain')+'</div><img src="/garden.jpg" alt="Harvest’s garden in Imphal"></section>')+
+ return (t?'<div class="compact">'+logo+'<p>'+E(t.name)+' · '+E(t.zone)+'</p></div>':'<section class="hero"><div>'+logo+'<p>IMPHAL · MANIPUR</p><a class="button" href="#menu">View menu　↓</a>'+btn('Order for pickup or delivery　↗','remote','','plain')+'</div><section class="scene"><img src="/garden.jpg" alt="Harvest’s garden in Imphal">'+(data.hero?'<video muted autoplay loop playsinline poster="/garden.jpg" src="'+E(data.hero)+'" controls></video>':'')+'</section></section>')+
  (i?'<section class="special"><i>Today’s special</i><img src="'+E(i.photo||'/brunch.jpg')+'" alt="">'+btn(E(i.name)+'　 '+money(i.price),'dish',i.id,'plain')+(i.model?btn('◇　View in AR','ar',i.id,'outline'):'')+'</section>':'')+
- menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos"><img src="/brunch.jpg" alt="Honey over fruit"><img src="/garden.jpg" alt="Garden veranda"><div aria-label="Latte art" role="img"></div></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions ↗</a>　<a href="https://instagram.com/harvestcafeimphal/">Instagram ↗</a>　<a href="https://anyflip.com/bookcase/hfnaw">Printed menu ↗</a>　<a href="https://www.facebook.com/harvestcafeimphal/">Facebook ↗</a>'+guestbook+'<p class="fine">Harvest · v1.1.0 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
+ menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos"><img src="/brunch.jpg" alt="Honey over fruit"><img src="/garden.jpg" alt="Garden veranda"><div aria-label="Latte art" role="img"></div></div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events ↗</a>　<a href="https://www.instagram.com/harvestcafeimphal/">Instagram updates ↗</a><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions ↗</a>　<a href="https://instagram.com/harvestcafeimphal/">Instagram ↗</a>　<a href="/menu.html">Printed menu ↗</a>　<a href="https://anyflip.com/bookcase/hfnaw">Original menu ↗</a>　<a href="https://www.facebook.com/harvestcafeimphal/">Facebook ↗</a>'+guestbook+'<p class="fine">Harvest · v1.2.0 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
  (data.orders.length?btn('Track orders','page','Track','track'):'')
 }
-function dish(k,ar=false){
+function dish(k,ar=false,order=false){
  let i=find(k)
  const demo=guides[k]&&i.model==='/'+guides[k].tag+'.glb'
- if(demo&&!ar){
- modal('<div class="tourhead"><small>HARVEST　 /　 IMPHAL</small><h3>'+E(i.name)+' · '+money(i.price)+'</h3></div>'+tour(k)+btn('View in 3D & AR　↗','ar',k,'wide')+(i.available?btn('Add to order　'+money(i.price),'add',k,'wide light'):'Sold out'))
+ if(ar&&i.model)return viewer(i,demo)
+ if(demo&&!order){
+ modal('<div class="tourhead"><small>HARVEST　 /　 IMPHAL</small><h3>'+E(i.name)+' · '+money(i.price)+'</h3></div>'+tour(k)+btn('View in 3D & AR　↗','ar',k,'wide')+(i.available?btn('Order options','customize',k,'wide light'):'Sold out'))
  explain(k,0,!matchMedia('(prefers-reduced-motion: reduce)').matches);return
  }
- if(ar&&i.model)import('/vendor/model.js').catch(()=>toast('3D unavailable. Showing photo.'))
- modal((ar&&i.model?'<model-viewer camera-controls camera-orbit="0deg '+(k==='i32'?39:72)+'deg auto" exposure=".87" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="1" src="'+E(i.model)+'" '+(i.ios?'ios-src="'+E(i.ios)+'"':'')+' poster="'+E(i.photo||'')+'" alt="'+E(i.name)+'"><button slot="ar-button">View on your table</button></model-viewer>'+(demo?btn('Play layers','animate','','light')+btn('Ingredient guide','dish',k,'plain'):'')+'<small>'+i.cm+' cm · '+(demo||i.model==='/bowl.glb'?'Illustrative model':'Portion reference')+' · Table view on supported phones</small>':i.photo?'<img class="cover" src="'+E(i.photo)+'" alt="">':'')+
+ modal((i.photo?'<img class="cover" src="'+E(i.photo)+'" alt="">':'')+
  '<h2>'+E(i.name)+'</h2><p>'+E(i.desc)+'</p>'+(!ar&&i.model?btn('◇ View on your table','ar',k,'light wide'):'')+'<form id="dish" data-id="'+k+'">'+field('Kitchen note','note','','text','maxlength="150"')+field('Quantity','qty',1,'number','min="1" max="50" required')+(i.available?submit('Add to order　'+money(i.price)):'Sold out')+'</form>')
 }
 function add(k,qty=1,note=''){
@@ -128,14 +128,14 @@ function editor(k){
  modal('<h2>Dish & AR</h2><form id="edit" data-id="'+k+'">'+field('Dish name','name',i.name,'text','required')+field('Price ₹','price',i.price,'number','required min=".01" step=".01"')+pick('Menu section','group',data.groups.map(g=>[g.id,g.parent+' / '+g.name]),i.group)+pick('Station','station',[['Kitchen','Kitchen'],['Coffee','Coffee']],i.station)+field('Ingredients and allergens','desc',i.desc)+field('Photo URL','photo',i.photo)+checkbox('Available','available',i.available)+checkbox('Today’s special','special',i.special)+'<h3>3D & AR</h3><p>Supply a GLB in metres at the actual serving size. Leave blank to hide AR. Verify on a phone before printing QR codes.</p>'+field('GLB model URL','model',i.model)+field('Optional iOS USDZ URL','ios',i.ios)+field('Serving width in cm','cm',i.cm||18,'number','min="1" step=".1"')+submit('Save dish')+'</form>')
 }
 function settings(){
- return '<a href="/pitch.html">Open printable AR cards ↗</a><h2>Service settings</h2><form id="settings" class="card">'+field('Merchant UPI ID · leave blank for counter only','upi',data.upi)+field('Tax %','tax',data.tax,'number','min="0" max="100" step=".01"')+checkbox('Accept public orders after confirming prices and tax','open',data.open)+submit('Save settings')+'</form><h2>Tables & QR</h2>'+btn('+ Table','tableedit')+'<div class="grid">'+data.tables.map(t=>'<div class="card center"><h3>'+E(t.name+' · '+t.zone)+'</h3>'+qr(location.origin+'/?table='+t.id)+btn('Print QR','tableqr',t.id)+btn('Edit','tableedit',t.id,'light')+'</div>').join('')+'</div>'
+ return '<a href="/menu.html">Print full menu with QR codes ↗</a>　<a href="/pitch.html">AR cards ↗</a><h2>Service settings</h2><form id="settings" class="card">'+field('Hero video · direct HTTPS MP4 or WebM','hero',data.hero,'url')+field('Events announcement','event',data.event,'text','maxlength=250')+field('Merchant UPI ID · leave blank for counter only','upi',data.upi)+field('Tax %','tax',data.tax,'number','min="0" max="100" step=".01"')+checkbox('Accept public orders after confirming prices and tax','open',data.open)+submit('Save settings')+'</form><h2>Tables & QR</h2>'+btn('+ Table','tableedit')+'<div class="grid">'+data.tables.map(t=>'<div class="card center"><h3>'+E(t.name+' · '+t.zone)+'</h3>'+qr(location.origin+'/?table='+t.id)+btn('Print QR','tableqr',t.id)+btn('Edit','tableedit',t.id,'light')+'</div>').join('')+'</div>'
 }
 function render(){
  const r=data.role
  let views=r==='MANAGER'?['LightPOS','Kitchen','Coffee','Waiter','Sales','Menu','Settings']:r==='COUNTER'?['LightPOS','Kitchen','Coffee','Waiter']:r==='WAITER'?['Waiter','LightPOS']:r==='COFFEE'?['Coffee']:['Kitchen']
- if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.1.0</p></form>';return}
+ if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.2.0</p></form>';return}
  if(staff&&!views.includes(page))page=views[0]
- const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.1.0</small></nav>':''
+ const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.2.0</small></nav>':''
  main.innerHTML=bar+(staff?'<div class="workspace">'+(page==='Sales'?report():page==='Menu'?builder():page==='Settings'?settings():stations())+'</div>':page==='Track'?'<div class="workspace">'+btn('← Menu','page','Home','plain')+'<h2>Your orders</h2>'+btn('Enable notifications','alerts')+'<div class="grid">'+(data.orders.map(o=>ticket(o)).join('')||'No recent orders on this device.')+'</div></div>':home())+
  (bag.length&&['LightPOS','Home'].includes(page)?btn('View order · '+money(bag.reduce((s,l)=>s+l.qty*l.price,0))+'　→','cart','','floating'):'')
 }
@@ -160,7 +160,7 @@ document.addEventListener('submit',async e=>{
  case 'dish':add(k,+v.qty,v.note);break
  case 'cart':await act('order',{mode:v.mode||mode,id,lines:bag,contact:v.contact,tax:data.tax},()=>{bag=[];id=uuid();mode=v.mode||mode;if(!staff)page='Track'});break
  case 'ledger':await act('ledger',{...v,amount:+v.amount},()=>{date=ist(Date.now())});break
- case 'settings':await act('config',{rev:data.rev,open:!!v.open,tax:+v.tax,upi:v.upi});break
+ case 'settings':await act('config',{rev:data.rev,open:!!v.open,tax:+v.tax,upi:v.upi,hero:v.hero,event:v.event});break
  case 'edit':await config({items:save(v.special?data.items.map(i=>({...i,special:false})):data.items,k,{...v,price:+v.price,cm:+v.cm,available:!!v.available,special:!!v.special})});break
  case 'category':{
  const old=data.groups.find(g=>g.id===k)
@@ -186,6 +186,7 @@ document.addEventListener('click',async e=>{
  case 'step':case 'pause':control(k);break
  case 'animate':{let m=$('model-viewer');m.currentTime=0;m.play({repetitions:1});break}
  case 'ar':dish(k,true);break
+ case 'customize':dish(k,false,true);break
  case 'add':add(k);break
  case 'cart':if(bag.length)cart();else toast('Select a dish first');break
  case 'more':case 'minus':{
@@ -211,7 +212,29 @@ document.onchange=e=>{if(e.target.id==='date'&&e.target.value){date=e.target.val
 setInterval(()=>document.querySelectorAll('[data-until]').forEach(el=>el.textContent=left(+el.dataset.until)),1000)
 setInterval(()=>{if(!busy&&!document.hidden&&(staff&&data?.role||page==='Track'||data?.orders.some(o=>!o.closed))&&!['Menu','Settings'].includes(page)&&!$('form:focus-within'))refresh()},5000)
 document.onvisibilitychange=()=>{if(!document.hidden&&!busy)refresh()}
-navigator.serviceWorker?.register('/sw.js')
+navigator.serviceWorker?.register('/sw.js').catch(()=>console.warn('Offline access unavailable'))
 refresh(true)
+
+
+function viewer(i,demo){
+ const k=i.id
+ const src=dishURL(i)
+ const thumb=i.photo||'/logo.jpg'
+ modal('<section class="viewer"><small>HARVEST　 /　 3D MENU</small><h3>'+E(i.name)+' · '+money(i.price)+'</h3>'+
+ '<model-viewer camera-controls touch-action="pan-y" camera-orbit="0deg '+(k==='i32'||k==='i0'?37:70)+'deg auto" exposure=".89" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="1" src="'+E(i.model)+'" '+(i.ios?'ios-src="'+E(i.ios)+'"':'')+' poster="'+E(thumb)+'" alt="'+E(i.name)+'"><button slot="ar-button">View on your table</button></model-viewer>'+
+ '<div class="hint" role="status">Loading 3D…</div><div class="transfer"><a href="'+src+'" aria-label="Open dish link">'+qr(src)+'</a><div><b>Scan with your phone</b><br>On a supported phone, tap “View on your table”, allow camera access and aim at a clear surface.</div></div>'+
+ '<div class="actions">'+(demo?btn('Ingredient guide','dish',k,'light'):'')+btn('Play layers','animate','','light play')+btn('View menu','close','','plain')+'</div><small>Approx. '+i.cm+' cm · '+(demo?'Illustrative model':'Serving preview')+'</small></section>')
+ const m=dlg.querySelector('model-viewer'),hint=dlg.querySelector('.hint'),play=dlg.querySelector('.play')
+ play.hidden=true
+ const fail=()=>{hint.textContent='3D unavailable. Open in Safari or Chrome on a supported phone.';const image=new Image();image.src=thumb;image.className='cover';image.alt=i.name;m.replaceWith(image)}
+ m.addEventListener('error',fail)
+ m.addEventListener('load',()=>{
+ play.hidden=!m.availableAnimations?.length
+ if(!m.canActivateAR)m.closest('.viewer').querySelector('.transfer div').innerHTML='<b>Scan with a compatible phone</b><br>On this device, explore the dish in 3D. For camera AR, try Safari on iPhone or Chrome on an AR-enabled Android phone.'
+ hint.textContent='Drag to rotate · Pinch to zoom'+(m.canActivateAR?'':' · Camera AR requires a supported phone.')
+ })
+ m.addEventListener('ar-status',e=>{if(e.detail.status==='failed')hint.textContent='Camera AR unavailable. You can still rotate the 3D view.'})
+ import('/vendor/model.js').catch(fail)
+}
 
 

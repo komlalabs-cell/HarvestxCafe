@@ -1,4 +1,9 @@
 export const guides={
+ i0:{tag:'bowl',time:'5–8',steps:[
+ ['Banana','Thin banana slices add soft sweetness.',50,42],
+ ['Kiwi','A bright, tart contrast to the creamy oats.',22,42],
+ ['Blueberries','Juicy berries and a drizzle of honey.',30,59],
+ ['Oats','Rolled oats soften overnight in yoghurt.',67,31]]},
  i64:{tag:'burger',time:'12–15',steps:[
  ['Sesame bun','A soft centre with a lightly toasted surface.',50,18],
  ['Lettuce','Ruffled leaves add a cool crunch.',29,42],

@@ -54,6 +54,29 @@ function create(kind){
  for(let i=0;i<84;i++){let a=rnd()*2*pi,r=Math.sqrt(rnd())*.052
  let m=oval(0xffedbd,sin(a)*r,.121-.045*(1-Math.sqrt(1-(r/.064)**2))+.00045,cos(a)*r,.0018,.00063,.0008);m.rotation.y=rnd()*pi;move(m,.081)}
  }
+
+ if(kind==='bowl'){
+ rings([[0,0],[.047,0],[.05,.002],[.062,.009],[.074,.02],[.083,.036],[.089,.051],[.09,.060],[.089,.061],[.086,.061],[.084,.051],[.078,.038],[0,.035]],0xf5ece2,0,.32)
+ const pos=[],uv=[],idx=[],N=168
+ const berries=[[.363,.2,.052],[.34,.306,.046],[.12,.464,.049],[.302,.59,.048],[.23,.76,.047]]
+ const pieces=[[.171,.307],[.186,.371],[.224,.431],[.30,.395],[.791,.303],[.704,.447],[.79,.492],[.665,.562],[.692,.696],[.198,.563],[.768,.215],[.855,.41],[.81,.605]]
+ for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){
+ const a=i/N*2-1,b=j/N*2-1,x=a*Math.sqrt(1-b*b/2),z=b*Math.sqrt(1-a*a/2),r=x*x+z*z
+ const u=.494+x*.426,v=.489+z*.431
+ let y=.056-.004*r+.0007*sin(48*x)*cos(57*z)+.00055*rnd()
+ for(const [cx,cy,sz] of berries)y+=.014*Math.sqrt(Math.max(0,1-((cx-u)**2+(cy-v)**2)/(sz*sz)))
+ for(const [cx,cy] of pieces)y+=.009*Math.exp(-((cx-u)**2+(cy-v)**2)/.002)
+ let slices=0
+ for(let t=0;t<9;t++){
+ const cx=.51-t*.008,cy=.143+t*.083,d=((cx-u)**2+(cy-v)**2)/.01
+ if(d<1)slices=Math.max(slices,(.009+.002*(v-cy)/.1)*Math.min(1,(1-d)*8))
+ }
+ pos.push(x*.0865,y+slices,z*.0865);uv.push(u,v)
+ let k=pos.length/3-1;if(i&&j)idx.push(k-N-2,k,k-N-1,k-N-2,k-1,k)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();part(g,'photo',0,0,0,.68)
+ }
  if(kind==='salad'){
  vessel(.112,.048)
  const pos=[],uv=[],idx=[],N=140
@@ -82,9 +105,9 @@ function create(kind){
  for(let i=0;i<4;i++){let a=i*1.57,m=part(new RoundedBoxGeometry(.023,.018,.024,4,.004),0xd7ac82,sin(a)*.019,.129,cos(a)*.019,.1);m.rotation.set(.25,a+.6,.4);m.material.transparent=true;m.material.opacity=.34;move(m,.012+.006*i)}
  for(let i=0;i<135;i++){let a=rnd()*pi*2,y=.013+rnd()*.114,r=.035+.004*y/.134,s=.0003+rnd()*.00065;let m=oval(0xffffff,sin(a)*r,y,cos(a)*r,s,1.35*s,s);m.material.transparent=true;m.material.opacity=.38}
  }
- return {scene,animations:[new T.AnimationClip('Layers',5,tracks)]}
+ return {scene,animations:!tracks.length?[]:[new T.AnimationClip('Layers',5,tracks)]}
 }
-for(const kind of ['burger','salad','latte']){
+for(const kind of ['burger','salad','latte','bowl']){
  const {scene,animations}=create(kind)
  let glb=Buffer.from(await new GLTFExporter().parseAsync(scene,{binary:true,animations}))
  let len=glb.readUInt32LE(12),doc=JSON.parse(glb.subarray(20,20+len).toString()),bin=glb.subarray(28+len),jpg=fs.readFileSync('public/'+kind+'.jpg')

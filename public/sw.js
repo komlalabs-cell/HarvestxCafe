@@ -1,4 +1,4 @@
-const cache='harvest-1.1.0'
+const cache='harvest-1.2.0'
 self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['/','/app.js','/tour.js','/style.css','/garden.jpg','/brunch.jpg','/logo.jpg','/vendor/qr.js','/grain.svg'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(self.clients.claim())
 self.onfetch=e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(fetch(e.request).catch(()=>caches.match(e.request,{ignoreSearch:true})))}

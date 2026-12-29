@@ -7,7 +7,7 @@ const check=(x,msg='Check the submitted details')=>{if(!x)fail(msg,400)}
 const str=(s,max=100)=>{check(typeof s==='string'&&s.length<=max);return s.trim()}
 const amount=n=>{check(Number.isFinite(n)&&n>0&&n<=1e7);return Math.round(n*100)/100}
 const equal=(a,b)=>typeof a==='string'&&!!b&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b))
-const media=s=>{if(!s)return '';check(/^\/(burger|latte|salad)\.(jpg|glb)$/.test(s)||['/bowl.glb','/brunch.jpg','/garden.jpg'].includes(s)||/^https:\/\/[^\s"<>]+$/.test(s));return str(s,1500)}
+const media=s=>{if(!s)return '';check(/^\/(burger|latte|salad|bowl)\.(jpg|glb)$/.test(s)||['/bowl.glb','/brunch.jpg','/garden.jpg'].includes(s)||/^https:\/\/[^\s"<>]+$/.test(s));return str(s,1500)}
 async function read(){
  if(!cloud)return {data:fs.existsSync(local)?JSON.parse(fs.readFileSync(local)):seed()}
  const {get}=await import('@vercel/blob')
@@ -62,7 +62,7 @@ export default async function api(req,res){
  const {data:d,etag}=await read()
  if(a==='read'){
  const orders=d.orders.filter(o=>role?manager||!o.closed:o.owner===owner&&owner&&now-o.time<86400000).map(({owner,contact,...o})=>({...o,...(floor?{contact}:{})}))
- return send({role,orders,items:d.items,groups:d.groups,rev:d.rev,tables:d.tables,open:d.open&&!!c.SECRET,tax:d.tax,upi:d.upi,pub:c.PUB,ledger:manager?d.ledger:[],now})
+ return send({role,orders,hero:d.hero,event:d.event,items:d.items,groups:d.groups,rev:d.rev,tables:d.tables,open:d.open&&!!c.SECRET,tax:d.tax,upi:d.upi,pub:c.PUB,ledger:manager?d.ledger:[],now})
  }
  let o=d.orders.find(x=>x.id===b.id),message=''
  if(a==='order'){
@@ -110,6 +110,8 @@ export default async function api(req,res){
  }else{
  check(!b.upi||/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/.test(b.upi))
  check(Number.isFinite(b.tax)&&b.tax>=0&&b.tax<=100)
+ if(b.hero!==undefined){check(!b.hero||/^https:\/\//.test(b.hero));d.hero=media(b.hero)}
+ if(b.event!==undefined)d.event=str(b.event,250)
  d.tax=b.tax;d.upi=str(b.upi);d.open=!!b.open
  }
  d.rev++
