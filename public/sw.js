@@ -1,4 +1,4 @@
-const cache='harvest-1.2.1'
+const cache='harvest-1.2.2'
 self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['/','/app.js','/tour.js','/style.css','/garden.jpg','/brunch.jpg','/logo.jpg','/vendor/qr.js','/grain.svg','/plaster.webp'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{
  const keys=await caches.keys()
