@@ -110,7 +110,7 @@ for(const kind of ['burger','salad','latte','bowl']){
  let json=pad(Buffer.from(JSON.stringify(doc)),32),header=Buffer.from(glb.subarray(0,20)),chunk=Buffer.from(glb.subarray(20+len,28+len))
  header.writeUInt32LE(28+json.length+bin.length,8);header.writeUInt32LE(json.length,12);chunk.writeUInt32LE(bin.length,0)
  fs.writeFileSync('public/'+kind+'.glb',Buffer.concat([header,json,chunk,bin]))
- if(kind==='bowl')fs.copyFileSync('public/bowl.glb','public/morning-oats-v2.glb')
+ if(kind==='bowl')fs.copyFileSync('public/bowl.glb','public/morning-oats-v3.glb')
 }
 
 

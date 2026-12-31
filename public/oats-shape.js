@@ -20,5 +20,5 @@ export function point(u,v){
   if(d<1)height=Math.max(height,t.z*(1-d)**t.p)
  }
  const grain=.38*Math.sin(u*.088)*Math.cos(v*.105)+.23*Math.sin(u*.18+v*.08)
- return [x*.084,(50.8-2*r+height+grain*Math.max(0,1-height/4))*.001,z*.084]
+ return [x*.084,(50.8-2*r+5.6*Math.max(0,1-r*1.35)**2+height*.32+grain*Math.max(0,1-height/4))*.001,z*.084]
 }

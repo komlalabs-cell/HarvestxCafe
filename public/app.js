@@ -108,7 +108,7 @@ function home(){
  let i=data.items.find(x=>x.special&&x.available),t=table()
  return (t?'<div class="compact">'+logo+'<p>'+E(t.name)+' · '+E(t.zone)+'</p></div>':'<section class="hero"><div>'+logo+'<p>IMPHAL · MANIPUR</p><a class="button" href="#menu">View menu</a>'+btn('Order for pickup or delivery','remote','','plain')+'</div><section class="scene"><img src="/garden.jpg" alt="Harvest’s garden in Imphal">'+(data.hero?'<video muted autoplay loop playsinline poster="/garden.jpg" src="'+E(data.hero)+'" controls></video>':'')+'</section></section>')+
  (i?'<section class="special"><i>Today’s special</i><img src="'+E(i.id==='i0'?'/oats-0.webp':i.photo||'/brunch.jpg')+'" alt="">'+btn(E(i.name)+'　 '+money(i.price),'dish',i.id,'plain')+(i.model?btn('◇　View in AR','ar',i.id,'outline'):'')+'</section>':'')+
- menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos">'+thumbnails()+'</div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><div class="social"><a href="https://www.instagram.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12a11 11 0 1 0-12.8 10.85v-7.7H7.4V12h2.8V9.6c0-2.75 1.65-4.3 4.16-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.81.85-1.81 1.72V12h3.09l-.5 3.15h-2.59v7.72A11 11 0 0 0 23 12Z"/></svg>Facebook</a></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><div class="resources"><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions</a><a href="/menu.html">Printed menu</a><a href="https://anyflip.com/bookcase/hfnaw">Original menu</a><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events</a></div>'+guestbook+'<p class="fine">Harvest · v1.3.2 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
+ menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos">'+thumbnails()+'</div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><div class="social"><a href="https://www.instagram.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12a11 11 0 1 0-12.8 10.85v-7.7H7.4V12h2.8V9.6c0-2.75 1.65-4.3 4.16-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.81.85-1.81 1.72V12h3.09l-.5 3.15h-2.59v7.72A11 11 0 0 0 23 12Z"/></svg>Facebook</a></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><div class="resources"><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions</a><a href="/menu.html">Printed menu</a><a href="https://anyflip.com/bookcase/hfnaw">Original menu</a><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events</a></div>'+guestbook+'<p class="fine">Harvest · v1.3.3 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
  (data.orders.length?btn('Track orders','page','Track','track'):'')
 }
 function dish(k,ar=false,order=false){
@@ -183,9 +183,9 @@ function settings(){
 function render(){
  const r=data.role
  let views=r==='MANAGER'?['LightPOS','Kitchen','Coffee','Waiter','Sales','Menu','Settings']:r==='COUNTER'?['LightPOS','Kitchen','Coffee','Waiter']:r==='WAITER'?['Waiter','LightPOS']:r==='COFFEE'?['Coffee']:['Kitchen']
- if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.3.2</p></form>';return}
+ if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.3.3</p></form>';return}
  if(staff&&!views.includes(page))page=views[0]
- const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.3.2</small></nav>':''
+ const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.3.3</small></nav>':''
  main.innerHTML=bar+(staff?'<div class="workspace">'+(page==='Sales'?report():page==='Menu'?builder():page==='Settings'?settings():stations())+'</div>':page==='Track'?'<div class="workspace">'+btn('Back to menu','page','Home','plain')+'<h2>Your orders</h2>'+btn('Enable notifications','alerts')+'<div class="grid">'+(data.orders.map(o=>ticket(o)).join('')||'No recent orders on this device.')+'</div></div>':home())+
  (bag.length&&['LightPOS','Home'].includes(page)?btn('View order · '+money(bag.reduce((s,l)=>s+l.qty*l.price,0)),'cart','','floating'):'')
 }
@@ -271,11 +271,11 @@ refresh(true)
 function viewer(i,demo){
  const k=i.id
  const fresh=k==='i0'&&demo
- if(fresh)i={...i,model:'/morning-oats-v2.glb',ios:null}
+ if(fresh)i={...i,model:'/morning-oats-v3.glb',ios:null}
  const src=dishURL(i)
  const thumb=k==='i0'?'/oats-0.webp':i.photo||'/logo.jpg'
  modal('<section class="viewer"><small>HARVEST　 /　 3D MENU</small><h3>'+E(i.name)+' · '+money(i.price)+'</h3>'+
- '<model-viewer '+(fresh?'interaction-prompt="none" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 89deg auto" min-field-of-view="10deg" max-field-of-view="40deg" field-of-view="30deg" ':'')+'camera-controls touch-action="pan-y" camera-orbit="0deg '+(fresh?45:k==='i32'||k==='i0'?37:70)+'deg auto" exposure=".89" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="1" src="'+E(i.model)+'" '+(i.ios?'ios-src="'+E(i.ios)+'"':'')+' poster="'+E(thumb)+'" alt="'+E(i.name)+'"><button slot="ar-button">View on your table</button></model-viewer>'+
+ '<model-viewer '+(fresh?'interaction-prompt="none" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 89deg auto" min-field-of-view="10deg" max-field-of-view="40deg" field-of-view="30deg" ':'')+'camera-controls touch-action="pan-y" camera-orbit="0deg '+(fresh?40:k==='i32'||k==='i0'?37:70)+'deg auto" exposure=".89" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="1" src="'+E(i.model)+'" '+(i.ios?'ios-src="'+E(i.ios)+'"':'')+' poster="'+E(thumb)+'" alt="'+E(i.name)+'"><button slot="ar-button">View on your table</button></model-viewer>'+
  (fresh?'<div class="spinTools" hidden><button class="light" type="button">Zoom in</button><button class="light" type="button">Reset</button><button type="button">Play labels</button></div>':'')+
  '<div class="hint" role="status">Loading 3D…</div><div class="transfer"><a href="'+src+'" aria-label="Open dish link">'+qr(src)+'</a><div><b>Scan with your phone</b><br>On a supported phone, tap “View on your table”, allow camera access and aim at a clear surface.</div></div>'+
  '<div class="actions">'+(demo?btn(fresh?'Photos & guide':'Ingredient guide','dish',k,'light'):'')+btn('Play layers','animate','','light play')+btn('View menu','close','','plain')+'</div><small>Approx. '+i.cm+' cm · '+(demo?'Illustrative model':'Serving preview')+'</small></section>')
@@ -414,7 +414,7 @@ function spinGuide(m,api){
  zoom.onclick=()=>{m.fieldOfView=Math.max(10,m.getFieldOfView()*.73)+'deg'}
  reset.onclick=()=>{
   m.cameraTarget='auto auto auto'
-  m.cameraOrbit='0deg 45deg auto'
+  m.cameraOrbit='0deg 40deg auto'
   m.fieldOfView='30deg'
  }
  let tick,step=0

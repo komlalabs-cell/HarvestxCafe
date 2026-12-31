@@ -1,4 +1,4 @@
-// Software renderer for the two static, untransformed meshes in morning-oats-v2.glb.
+// Software renderer for the two static, untransformed meshes in morning-oats-v3.glb.
 export async function renderBowl(host,url,hint){
  const raw=await (await fetch(url)).arrayBuffer()
  const len=new DataView(raw).getUint32(12,true)
@@ -28,7 +28,7 @@ export async function renderBowl(host,url,hint){
  const ctx=canvas.getContext('2d')
  const w=canvas.width=800,h=canvas.height=620
  const buffer=ctx.createImageData(w,h),out=new Uint32Array(buffer.data.buffer),depth=new Float32Array(w*h)
- let angle=0,tilt=.8,scale=1,scheduled=false
+ let angle=0,tilt=.89,scale=1,scheduled=false
  function draw(){
   scheduled=false
   if(!host.isConnected)return
@@ -98,5 +98,5 @@ export async function renderBowl(host,url,hint){
  }
  draw()
  hint.textContent='Drag to rotate · Pinch or scroll to zoom · Camera AR needs a compatible phone'
- return {zoom(){scale*=1.35;update()},reset(){angle=0;tilt=.8;scale=1;update()}}
+ return {zoom(){scale*=1.35;update()},reset(){angle=0;tilt=.89;scale=1;update()}}
 }
