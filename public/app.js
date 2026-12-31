@@ -108,7 +108,7 @@ function home(){
  let i=data.items.find(x=>x.special&&x.available),t=table()
  return (t?'<div class="compact">'+logo+'<p>'+E(t.name)+' · '+E(t.zone)+'</p></div>':'<section class="hero"><div>'+logo+'<p>IMPHAL · MANIPUR</p><a class="button" href="#menu">View menu</a>'+btn('Order for pickup or delivery','remote','','plain')+'</div><section class="scene"><img src="/garden.jpg" alt="Harvest’s garden in Imphal">'+(data.hero?'<video muted autoplay loop playsinline poster="/garden.jpg" src="'+E(data.hero)+'" controls></video>':'')+'</section></section>')+
  (i?'<section class="special"><i>Today’s special</i><img src="'+E(i.id==='i0'?'/oats-0.webp':i.photo||'/brunch.jpg')+'" alt="">'+btn(E(i.name)+'　 '+money(i.price),'dish',i.id,'plain')+(i.model?btn('◇　View in AR','ar',i.id,'outline'):'')+'</section>':'')+
- menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos">'+thumbnails()+'</div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><div class="social"><a href="https://www.instagram.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12a11 11 0 1 0-12.8 10.85v-7.7H7.4V12h2.8V9.6c0-2.75 1.65-4.3 4.16-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.81.85-1.81 1.72V12h3.09l-.5 3.15h-2.59v7.72A11 11 0 0 0 23 12Z"/></svg>Facebook</a></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><div class="resources"><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions</a><a href="/menu.html">Printed menu</a><a href="https://anyflip.com/bookcase/hfnaw">Original menu</a><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events</a></div>'+guestbook+'<p class="fine">Harvest · v1.3.1 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
+ menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos">'+thumbnails()+'</div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><div class="social"><a href="https://www.instagram.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12a11 11 0 1 0-12.8 10.85v-7.7H7.4V12h2.8V9.6c0-2.75 1.65-4.3 4.16-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.81.85-1.81 1.72V12h3.09l-.5 3.15h-2.59v7.72A11 11 0 0 0 23 12Z"/></svg>Facebook</a></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><div class="resources"><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions</a><a href="/menu.html">Printed menu</a><a href="https://anyflip.com/bookcase/hfnaw">Original menu</a><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events</a></div>'+guestbook+'<p class="fine">Harvest · v1.3.2 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
  (data.orders.length?btn('Track orders','page','Track','track'):'')
 }
 function dish(k,ar=false,order=false){
@@ -183,9 +183,9 @@ function settings(){
 function render(){
  const r=data.role
  let views=r==='MANAGER'?['LightPOS','Kitchen','Coffee','Waiter','Sales','Menu','Settings']:r==='COUNTER'?['LightPOS','Kitchen','Coffee','Waiter']:r==='WAITER'?['Waiter','LightPOS']:r==='COFFEE'?['Coffee']:['Kitchen']
- if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.3.1</p></form>';return}
+ if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.3.2</p></form>';return}
  if(staff&&!views.includes(page))page=views[0]
- const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.3.1</small></nav>':''
+ const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.3.2</small></nav>':''
  main.innerHTML=bar+(staff?'<div class="workspace">'+(page==='Sales'?report():page==='Menu'?builder():page==='Settings'?settings():stations())+'</div>':page==='Track'?'<div class="workspace">'+btn('Back to menu','page','Home','plain')+'<h2>Your orders</h2>'+btn('Enable notifications','alerts')+'<div class="grid">'+(data.orders.map(o=>ticket(o)).join('')||'No recent orders on this device.')+'</div></div>':home())+
  (bag.length&&['LightPOS','Home'].includes(page)?btn('View order · '+money(bag.reduce((s,l)=>s+l.qty*l.price,0)),'cart','','floating'):'')
 }
@@ -282,6 +282,16 @@ function viewer(i,demo){
  const m=dlg.querySelector('model-viewer'),hint=dlg.querySelector('.hint'),play=dlg.querySelector('.play')
  play.hidden=true
  const fail=()=>{hint.textContent='3D unavailable. Open in Safari or Chrome on a supported phone.';const image=new Image();image.src=thumb;image.className='cover';image.alt=i.name;m.replaceWith(image)}
+ if(fresh&&!document.createElement('canvas').getContext('webgl2')){
+  const host=document.createElement('div')
+  host.className='softwareBowl'
+  m.replaceWith(host)
+  import('./oats-canvas.js').then(async({renderBowl})=>{
+   const api=await renderBowl(host,i.model,hint)
+   if(api)spinGuide(host,api)
+  }).catch(()=>{if(host.isConnected){host.replaceWith(m);fail()}})
+  return
+ }
  m.addEventListener('error',fail)
  m.addEventListener('load',()=>{
  if(fresh&&m.isConnected)spinGuide(m)
@@ -397,7 +407,7 @@ function oats(i){
  select(0,!reduced)
 }
 
-function spinGuide(m){
+function spinGuide(m,api){
  const tools=m.parentNode.querySelector('.spinTools')
  tools.hidden=false
  const [zoom,reset,guide]=tools.children
@@ -408,6 +418,7 @@ function spinGuide(m){
   m.fieldOfView='30deg'
  }
  let tick,step=0
+ if(api){zoom.onclick=api.zoom;reset.onclick=api.reset}
  const pins=oatsNotes.map(([name,desc,coords],index)=>{
   const p=document.createElement('span')
   p.slot='hotspot-oat-'+index
