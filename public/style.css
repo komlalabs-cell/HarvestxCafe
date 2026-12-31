@@ -44,3 +44,33 @@ dialog:has(.album) .close{width:44px;height:44px;margin:0}
 @media(max-width:370px){.social{gap:8px}.social a{padding:8px 11px}}
 
 .photos{grid-template-rows:minmax(0,1fr)}.photos .thumb{height:100%;width:100%}
+
+dialog:has(.oats){width:min(96vw,560px);padding:20px 16px 14px;max-height:96dvh}
+.oats{text-align:center;color:var(--dark)}
+.oats h3{font:normal clamp(21px,5vw,29px) Georgia;margin:5px 0 14px}
+.oats>small{font-size:12px;letter-spacing:.04em}
+.oats>small:first-child{font-size:10px;letter-spacing:.18em}
+.bowl{position:relative;overflow:hidden;width:min(100%,53dvh);aspect-ratio:1536/1365;isolation:isolate;margin:auto;border-radius:17px;touch-action:none;user-select:none;background:#dedace}
+.bowl img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pin,.pin svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin{transition:opacity .5s}
+.pin.fade{opacity:0}
+.pin path{stroke:#fff;fill:none;stroke-width:6;stroke-dasharray:1;filter:drop-shadow(0 2px 3px #162614);animation:trace .65s ease-out}
+.pin circle{fill:#395432;stroke:white;stroke-width:7}
+.tag{position:absolute;padding:7px 11px;background:#203b29f5;color:white;box-shadow:0 3px 10px #17260f26;border-radius:12px;text-align:left;animation:appear .35s ease-out}
+.tag strong{font:normal clamp(16px,4vw,20px) Georgia}
+.tag span{display:block;font-size:12px}
+.west{left:3%}.east{right:3%}.north{top:3%}.south{bottom:3%}
+.oats button{font-size:14px;margin:0;padding:10px 6px;min-height:42px}
+.bowl .magnify{position:absolute;right:10px;bottom:10px;background:#fffdf3ed;color:var(--dark);border-radius:50%;font-size:22px;line-height:1;width:42px}
+.bowl:has(.east.south) .magnify{right:auto;left:10px}
+.angles,.guide,.choices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin:9px auto}
+.angles{background:#e1e5d6;border-radius:12px;padding:3px;gap:1px}
+.angles button,.guide button{background:none;color:inherit;font-size:13px}
+.angles button[aria-pressed=true]{background:#fffdf6;box-shadow:0 2px 5px #15281021}
+.guide{margin:0}
+.guide button{font-weight:normal;text-decoration:underline;text-underline-offset:4px}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.pin path,.tag{animation:none}.pin{transition:none}}
+@media(max-width:380px){.angles button{font-size:12px;padding:6px 2px}.choices button{font-size:13px}.tag span{font-size:11px}}

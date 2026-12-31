@@ -52,7 +52,7 @@ async function act(action,payload,done){
 }
 function menu(){
  const parents=[...new Set(data.groups.map(g=>g.parent))],cur=data.groups.find(g=>g.id===group)||data.groups[0]
- return '<section class="paper" id="menu"><h2>❧　The Menu　☙</h2><div class="how">Tap 3D / AR or scan a dish code with your phone camera. <a href="/menu.html">Print menu</a></div><div class="tabs">'+parents.map(p=>btn(E(p),'group',data.groups.find(g=>g.parent===p).id,p===cur.parent?'on':'plain')).join('')+'</div><div class="tabs sub">'+data.groups.filter(g=>g.parent===cur.parent).map(g=>btn(E(g.name),'group',g.id,cur.id===g.id?'on':'plain')).join('')+'</div><div class="dishes">'+data.items.filter(i=>i.group===cur.id).map(i=>'<article>'+btn('<span>'+E(i.name)+'</span><em></em>'+money(i.price)+'<small>'+E(i.desc)+'</small>','dish',i.id,'dish')+(i.model?'<div class=scan>'+btn('3D / AR','ar',i.id,'mini')+btn(qr(dishURL(i))+'<small>Scan to view</small>','itemqr',i.id,'code')+'</div>':'')+(i.available?btn('+','add',i.id,'plus'):'<small>Sold out</small>')+'</article>').join('')+'</div><p class="fine">Prices in INR · '+data.tax+'% tax extra · Please tell us about allergies before ordering.</p></section>'
+ return '<section class="paper" id="menu"><h2>❧　The Menu　☙</h2><div class="how">Tap 3D / AR or scan a dish code with your phone camera. <a href="/menu.html">Print menu</a></div><div class="tabs">'+parents.map(p=>btn(E(p),'group',data.groups.find(g=>g.parent===p).id,p===cur.parent?'on':'plain')).join('')+'</div><div class="tabs sub">'+data.groups.filter(g=>g.parent===cur.parent).map(g=>btn(E(g.name),'group',g.id,cur.id===g.id?'on':'plain')).join('')+'</div><div class="dishes">'+data.items.filter(i=>i.group===cur.id).map(i=>'<article>'+btn('<span>'+E(i.name)+'</span><em></em>'+money(i.price)+'<small>'+E(i.desc)+'</small>','dish',i.id,'dish')+(i.model?'<div class=scan>'+btn(i.id==='i0'?'Photos & AR':'3D / AR','ar',i.id,'mini')+btn(qr(dishURL(i))+'<small>Scan to view</small>','itemqr',i.id,'code')+'</div>':'')+(i.available?btn('+','add',i.id,'plus'):'<small>Sold out</small>')+'</article>').join('')+'</div><p class="fine">Prices in INR · '+data.tax+'% tax extra · Please tell us about allergies before ordering.</p></section>'
 }
 const album=[
  ['/brunch.jpg','Garden brunch'],
@@ -93,23 +93,24 @@ function openPhoto(index){
   if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4)show(dx<0?1:-1)
  }
 }
-function showcase(){return '<section class="gallery"><h2>Explore in 3D</h2><div class="showcase">'+Object.keys(guides).map(find).filter(i=>i?.model).map(i=>btn('<img src="'+E(i.photo)+'" alt=""><span>'+E(i.name)+'<small>View in 3D & AR</small></span>','ar',i.id,'sample')).join('')+'</div></section>'}
+function showcase(){return '<section class="gallery"><h2>Explore in 3D</h2><div class="showcase">'+Object.keys(guides).map(find).filter(i=>i?.model).map(i=>btn('<img src="'+E(i.id==='i0'?'/oats-0.webp':i.photo)+'" alt=""><span>'+E(i.name)+'<small>'+(i.id==='i0'?'Explore photos & AR':'View in 3D & AR')+'</small></span>','ar',i.id,'sample')).join('')+'</div></section>'}
 function home(){
  let i=data.items.find(x=>x.special&&x.available),t=table()
  return (t?'<div class="compact">'+logo+'<p>'+E(t.name)+' · '+E(t.zone)+'</p></div>':'<section class="hero"><div>'+logo+'<p>IMPHAL · MANIPUR</p><a class="button" href="#menu">View menu</a>'+btn('Order for pickup or delivery','remote','','plain')+'</div><section class="scene"><img src="/garden.jpg" alt="Harvest’s garden in Imphal">'+(data.hero?'<video muted autoplay loop playsinline poster="/garden.jpg" src="'+E(data.hero)+'" controls></video>':'')+'</section></section>')+
- (i?'<section class="special"><i>Today’s special</i><img src="'+E(i.photo||'/brunch.jpg')+'" alt="">'+btn(E(i.name)+'　 '+money(i.price),'dish',i.id,'plain')+(i.model?btn('◇　View in AR','ar',i.id,'outline'):'')+'</section>':'')+
- menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos">'+thumbnails()+'</div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><div class="social"><a href="https://www.instagram.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12a11 11 0 1 0-12.8 10.85v-7.7H7.4V12h2.8V9.6c0-2.75 1.65-4.3 4.16-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.81.85-1.81 1.72V12h3.09l-.5 3.15h-2.59v7.72A11 11 0 0 0 23 12Z"/></svg>Facebook</a></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><div class="resources"><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions</a><a href="/menu.html">Printed menu</a><a href="https://anyflip.com/bookcase/hfnaw">Original menu</a><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events</a></div>'+guestbook+'<p class="fine">Harvest · v1.2.2 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
+ (i?'<section class="special"><i>Today’s special</i><img src="'+E(i.id==='i0'?'/oats-0.webp':i.photo||'/brunch.jpg')+'" alt="">'+btn(E(i.name)+'　 '+money(i.price),'dish',i.id,'plain')+(i.model?btn('◇　View in AR','ar',i.id,'outline'):'')+'</section>':'')+
+ menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos">'+thumbnails()+'</div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><div class="social"><a href="https://www.instagram.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12a11 11 0 1 0-12.8 10.85v-7.7H7.4V12h2.8V9.6c0-2.75 1.65-4.3 4.16-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.81.85-1.81 1.72V12h3.09l-.5 3.15h-2.59v7.72A11 11 0 0 0 23 12Z"/></svg>Facebook</a></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><div class="resources"><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions</a><a href="/menu.html">Printed menu</a><a href="https://anyflip.com/bookcase/hfnaw">Original menu</a><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events</a></div>'+guestbook+'<p class="fine">Harvest · v1.3.0 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
  (data.orders.length?btn('Track orders','page','Track','track'):'')
 }
 function dish(k,ar=false,order=false){
  let i=find(k)
  const demo=guides[k]&&i.model==='/'+guides[k].tag+'.glb'
+ if(k==='i0'&&!order)return oats(i)
  if(ar&&i.model)return viewer(i,demo)
  if(demo&&!order){
  modal('<div class="tourhead"><small>HARVEST　 /　 IMPHAL</small><h3>'+E(i.name)+' · '+money(i.price)+'</h3></div>'+tour(k)+btn('View in 3D & AR','ar',k,'wide')+(i.available?btn('Order options','customize',k,'wide light'):'Sold out'))
  explain(k,0,!matchMedia('(prefers-reduced-motion: reduce)').matches);return
  }
- modal((i.photo?'<img class="cover" src="'+E(i.photo)+'" alt="">':'')+
+ modal((i.photo?'<img class="cover" src="'+E(i.id==='i0'?'/oats-0.webp':i.photo)+'" alt="">':'')+
  '<h2>'+E(i.name)+'</h2><p>'+E(i.desc)+'</p>'+(!ar&&i.model?btn('◇ View on your table','ar',k,'light wide'):'')+'<form id="dish" data-id="'+k+'">'+field('Kitchen note','note','','text','maxlength="150"')+field('Quantity','qty',1,'number','min="1" max="50" required')+(i.available?submit('Add to order　'+money(i.price)):'Sold out')+'</form>')
 }
 function add(k,qty=1,note=''){
@@ -172,9 +173,9 @@ function settings(){
 function render(){
  const r=data.role
  let views=r==='MANAGER'?['LightPOS','Kitchen','Coffee','Waiter','Sales','Menu','Settings']:r==='COUNTER'?['LightPOS','Kitchen','Coffee','Waiter']:r==='WAITER'?['Waiter','LightPOS']:r==='COFFEE'?['Coffee']:['Kitchen']
- if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.2.2</p></form>';return}
+ if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.3.0</p></form>';return}
  if(staff&&!views.includes(page))page=views[0]
- const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.2.2</small></nav>':''
+ const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.3.0</small></nav>':''
  main.innerHTML=bar+(staff?'<div class="workspace">'+(page==='Sales'?report():page==='Menu'?builder():page==='Settings'?settings():stations())+'</div>':page==='Track'?'<div class="workspace">'+btn('Back to menu','page','Home','plain')+'<h2>Your orders</h2>'+btn('Enable notifications','alerts')+'<div class="grid">'+(data.orders.map(o=>ticket(o)).join('')||'No recent orders on this device.')+'</div></div>':home())+
  (bag.length&&['LightPOS','Home'].includes(page)?btn('View order · '+money(bag.reduce((s,l)=>s+l.qty*l.price,0)),'cart','','floating'):'')
 }
@@ -225,6 +226,7 @@ document.addEventListener('click',async e=>{
  case 'dish':dish(k);break
  case 'step':case 'pause':control(k);break
  case 'animate':{let m=$('model-viewer');m.currentTime=0;m.play({repetitions:1});break}
+ case 'model':viewer(find(k),find(k).model==='/bowl.glb');break
  case 'ar':dish(k,true);break
  case 'customize':dish(k,false,true);break
  case 'add':add(k);break
@@ -259,7 +261,7 @@ refresh(true)
 function viewer(i,demo){
  const k=i.id
  const src=dishURL(i)
- const thumb=i.photo||'/logo.jpg'
+ const thumb=k==='i0'?'/oats-0.webp':i.photo||'/logo.jpg'
  modal('<section class="viewer"><small>HARVEST　 /　 3D MENU</small><h3>'+E(i.name)+' · '+money(i.price)+'</h3>'+
  '<model-viewer camera-controls touch-action="pan-y" camera-orbit="0deg '+(k==='i32'||k==='i0'?37:70)+'deg auto" exposure=".89" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="1" src="'+E(i.model)+'" '+(i.ios?'ios-src="'+E(i.ios)+'"':'')+' poster="'+E(thumb)+'" alt="'+E(i.name)+'"><button slot="ar-button">View on your table</button></model-viewer>'+
  '<div class="hint" role="status">Loading 3D…</div><div class="transfer"><a href="'+src+'" aria-label="Open dish link">'+qr(src)+'</a><div><b>Scan with your phone</b><br>On a supported phone, tap “View on your table”, allow camera access and aim at a clear surface.</div></div>'+
@@ -278,3 +280,113 @@ function viewer(i,demo){
 }
 
 
+
+// Ingredient coordinates in the original 2048 × 1365 photographs.
+function oats(i){
+ const views=['Front','Detail','Reverse','Above']
+ const notes=[
+ ['Oats & yoghurt','Creamy overnight oats',[[620,696],[600,720],[638,815],[600,775]]],
+ ['Banana','Soft, overlapping slices',[[763,563],[796,560],[1260,767],[750,665]]],
+ ['Strawberry','A bright, tart bite',[[896,803],[827,760],[1140,525],[905,866]]],
+ ['Blueberry','A juicy contrast',[[1025,655],[1020,654],[1020,642],[962,611]]],
+ ['Kiwi','Tangy green slices',[[1255,747],[1280,755],[800,595],[1268,700]]],
+ ['Dragon fruit','Delicate, seed-speckled cubes',[[1150,781],[1045,812],[925,530],[1130,850]]],
+ ['Almond flakes','A light crunch',[[1343,772],[1248,923],[722,540],[1347,875]]],
+ ['Mint','A fresh finish',[[1204,562],[1250,630],[813,786],[1200,567]]]]
+ modal(`<section class="oats">
+ <small>HARVEST　 /　 BREAKFAST</small><h3>${E(i.name)} · ${money(i.price)}</h3>
+ <div class="bowl"><img alt="" draggable="false"><div class="pin"></div>
+ <button class="magnify" aria-label="Zoom in">＋</button></div>
+ <div class="angles">${views.map(v=>'<button>'+v+'</button>').join('')}</div>
+ <div class="guide"><button>Play guide</button><button>Hide labels</button></div>
+ <div class="choices">${i.model?btn('3D & table AR','model',i.id,'light'):''}${i.available?btn('Order options','customize',i.id):'Sold out'}</div>
+ <small>Illustrative images · Toppings may vary</small></section>`)
+ const root=dlg.querySelector('.oats'),box=root.querySelector('.bowl'),pin=box.querySelector('.pin')
+ const buttons=[...root.querySelectorAll('.angles button')],zoom=root.querySelector('.magnify')
+ const [play,hide]=root.querySelectorAll('.guide button')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let view=0,index=0,timer,scale=1,x=0,y=0,visible=true,playing=false,request=0
+ let img=box.querySelector('img')
+ function label(){
+  pin.replaceChildren()
+  if(!visible||scale>1||!img.complete||!img.naturalWidth)return
+  const [title,caption,points]=notes[index], [cx,cy]=points[view]
+  const px=cx-256, left=px<768,top=cy<680
+  const ax=left?305:1231,ay=top?130:1235
+  pin.innerHTML=`<svg viewBox="0 0 1536 1365" aria-hidden="true"><path d="M${ax} ${ay} L${ax} ${(ay+cy)/2} L${px} ${cy}" pathLength="1"/><circle cx="${px}" cy="${cy}" r="21"/></svg>
+   <div class="tag ${left?'west':'east'} ${top?'north':'south'}"><strong>${title}</strong><span>${caption}</span></div>`
+ }
+ function run(on){
+  clearTimeout(timer)
+  playing=on
+  play.textContent=on?'Pause guide':visible?'Play guide':'Replay guide'
+  hide.textContent=visible?'Hide labels':'Show labels'
+  if(on)timer=setTimeout(()=>{
+   if(!root.isConnected||!dlg.open)return
+   if(++index===notes.length){index=0;visible=false;pin.classList.add('fade');run(false);return}
+   label();run(true)
+  },2600)
+ }
+ function transform(s,dx=0,dy=0){
+  scale=Math.min(3,Math.max(1,s))
+  const clamp=(v,m)=>Math.min(m,Math.max(-m,v))
+  x=clamp(dx,(scale-1)*box.clientWidth/2)
+  y=clamp(dy,(scale-1)*box.clientHeight/2)
+  img.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')'
+  zoom.textContent=scale>1?'−':'＋'
+  zoom.setAttribute('aria-label',scale>1?'Reset zoom':'Zoom in')
+  if(scale>1&&playing)run(false)
+  pin.hidden=scale>1
+  if(scale===1)label()
+ }
+ function select(n,auto=playing){
+  const id=++request,next=new Image()
+  run(false)
+  next.alt=i.name+' · '+views[n];next.draggable=false
+  next.onload=()=>{
+   if(request!==id||!root.isConnected)return
+   view=n;img.replaceWith(next);img=next;transform(1)
+   if(!reduced)img.animate([{opacity:.45},{opacity:1}],{duration:310})
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)))
+   run(auto&&visible)
+  }
+  next.onerror=()=>{if(id===request)toast('Could not load this view. Try again.')}
+  next.src='/oats-'+n+'.webp'
+ }
+ buttons.forEach((b,n)=>b.onclick=()=>select(n))
+ play.onclick=()=>{
+  if(playing)return run(false)
+  if(!visible)index=0
+  visible=true;pin.classList.remove('fade');transform(1);run(true)
+ }
+ hide.onclick=()=>{
+  visible=!visible;pin.classList.remove('fade');transform(1);run(false)
+ }
+ zoom.onclick=()=>transform(scale>1?1:2)
+ const fingers=new Map()
+ let start,base,swipe
+ function point(){
+  const [a,b=a]=[...fingers.values()]
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+ }
+ function reset(){start=point();base={x,y,scale}}
+ box.onpointerdown=e=>{
+  if(e.target.closest('button')||fingers.size>=2)return
+  box.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)
+  swipe=fingers.size===1&&scale===1;reset()
+ }
+ box.onpointermove=e=>{
+  if(!fingers.has(e.pointerId))return
+  fingers.set(e.pointerId,e)
+  const p=point()
+  if(!swipe)transform(base.scale*p.d/start.d,base.x+p.x-start.x,base.y+p.y-start.y)
+ }
+ box.onpointerup=box.onpointercancel=e=>{
+  if(!fingers.delete(e.pointerId))return
+  const dx=e.x-start.x
+  if(swipe&&e.type==='pointerup'&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.y-start.y))select((view+(dx<0?1:3))%4)
+  if(fingers.size)reset()
+ }
+ dlg.addEventListener('close',()=>{clearTimeout(timer);request++},{once:true})
+ select(0,!reduced)
+}
