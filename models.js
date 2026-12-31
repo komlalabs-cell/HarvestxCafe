@@ -1,3 +1,4 @@
+import {point} from './public/oats-shape.js'
 import * as T from 'three'
 import fs from 'node:fs'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
@@ -56,26 +57,17 @@ function create(kind){
  }
 
  if(kind==='bowl'){
- rings([[0,0],[.047,0],[.05,.002],[.062,.009],[.074,.02],[.083,.036],[.089,.051],[.09,.060],[.089,.061],[.086,.061],[.084,.051],[.078,.038],[0,.035]],0xf5ece2,0,.32)
- const pos=[],uv=[],idx=[],N=168
- const berries=[[.363,.2,.052],[.34,.306,.046],[.12,.464,.049],[.302,.59,.048],[.23,.76,.047]]
- const pieces=[[.171,.307],[.186,.371],[.224,.431],[.30,.395],[.791,.303],[.704,.447],[.79,.492],[.665,.562],[.692,.696],[.198,.563],[.768,.215],[.855,.41],[.81,.605]]
+ rings([[0,0],[.042,0],[.046,.001],[.052,.004],[.061,.010],[.072,.020],[.08,.031],[.086,.044],[.089,.055],[.09,.059],[.0897,.0602],[.0888,.061],[.0875,.061],[.0864,.06],[.085,.054],[.083,.048],[.079,.04],[0,.036]],0xefe3cf,0,.48)
+ const pos=[],uv=[],idx=[],N=192
  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){
- const a=i/N*2-1,b=j/N*2-1,x=a*Math.sqrt(1-b*b/2),z=b*Math.sqrt(1-a*a/2),r=x*x+z*z
- const u=.494+x*.426,v=.489+z*.431
- let y=.056-.004*r+.0007*sin(48*x)*cos(57*z)+.00055*rnd()
- for(const [cx,cy,sz] of berries)y+=.014*Math.sqrt(Math.max(0,1-((cx-u)**2+(cy-v)**2)/(sz*sz)))
- for(const [cx,cy] of pieces)y+=.009*Math.exp(-((cx-u)**2+(cy-v)**2)/.002)
- let slices=0
- for(let t=0;t<9;t++){
- const cx=.51-t*.008,cy=.143+t*.083,d=((cx-u)**2+(cy-v)**2)/.01
- if(d<1)slices=Math.max(slices,(.009+.002*(v-cy)/.1)*Math.min(1,(1-d)*8))
- }
- pos.push(x*.0865,y+slices,z*.0865);uv.push(u,v)
- let k=pos.length/3-1;if(i&&j)idx.push(k-N-2,k,k-N-1,k-N-2,k-1,k)
+  const a=i/N*2-1,b=j/N*2-1,u=1024+494*a*Math.sqrt(1-b*b/2),v=684+452*b*Math.sqrt(1-a*a/2)
+  pos.push(...point(u,v));uv.push(u/2048,v/1365)
+  const k=pos.length/3-1
+  if(i&&j)idx.push(k-N-2,k,k-N-1,k-N-2,k-1,k)
  }
  const g=new T.BufferGeometry()
- g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();part(g,'photo',0,0,0,.68)
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals()
+ part(g,'photo',0,0,0,.8)
  }
  if(kind==='salad'){
  vessel(.112,.048)
@@ -118,6 +110,7 @@ for(const kind of ['burger','salad','latte','bowl']){
  let json=pad(Buffer.from(JSON.stringify(doc)),32),header=Buffer.from(glb.subarray(0,20)),chunk=Buffer.from(glb.subarray(20+len,28+len))
  header.writeUInt32LE(28+json.length+bin.length,8);header.writeUInt32LE(json.length,12);chunk.writeUInt32LE(bin.length,0)
  fs.writeFileSync('public/'+kind+'.glb',Buffer.concat([header,json,chunk,bin]))
+ if(kind==='bowl')fs.copyFileSync('public/bowl.glb','public/morning-oats-v2.glb')
 }
 
 

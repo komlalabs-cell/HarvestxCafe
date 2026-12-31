@@ -1,5 +1,5 @@
-const cache='harvest-1.3.0'
-self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['/','/app.js','/tour.js','/style.css','/garden.jpg','/brunch.jpg','/logo.jpg','/vendor/qr.js','/grain.svg','/plaster.webp'])).then(()=>self.skipWaiting()))
+const cache='harvest-1.3.1'
+self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['/','/app.js','/tour.js','/oats-shape.js','/style.css','/garden.jpg','/brunch.jpg','/logo.jpg','/vendor/qr.js','/grain.svg','/plaster.webp'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{
  const keys=await caches.keys()
  await Promise.all(keys.filter(k=>k.startsWith('harvest-')&&k!==cache).map(k=>caches.delete(k)))

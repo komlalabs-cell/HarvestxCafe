@@ -74,3 +74,9 @@ dialog:has(.oats){width:min(96vw,560px);padding:20px 16px 14px;max-height:96dvh}
 @keyframes appear{from{opacity:0;transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){.pin path,.tag{animation:none}.pin{transition:none}}
 @media(max-width:380px){.angles button{font-size:12px;padding:6px 2px}.choices button{font-size:13px}.tag span{font-size:11px}}
+
+.spinTools:not([hidden]){display:flex;justify-content:center;align-items:center;gap:5px;margin:10px 0}
+.spinTools button{margin:0;font-size:13px;padding:9px 12px;min-height:42px}
+.oatPin:not([hidden]){display:block;pointer-events:none;background:#26472e;border:2px solid white;border-radius:50%;width:13px;height:13px;font-size:0;box-shadow:0 1px 5px #0005}
+.oatPin:not([hidden])::after{content:"";position:absolute;width:1px;height:26px;background:white;left:50%;bottom:100%}
+.oatPin:not([hidden])::before{content:attr(aria-label);position:absolute;bottom:calc(100% + 24px);left:50%;transform:translateX(-50%);font:16px Georgia;background:#203b29f5;white-space:nowrap;color:white;padding:7px 10px;border-radius:10px}

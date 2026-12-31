@@ -1,3 +1,13 @@
+import {point} from './oats-shape.js'
+ const oatsNotes=[
+ ['Oats & yoghurt','Creamy overnight oats',[[620,696],[600,720],[638,815],[600,775]]],
+ ['Banana','Soft, overlapping slices',[[763,563],[796,560],[1260,767],[750,665]]],
+ ['Strawberry','A bright, tart bite',[[896,803],[827,760],[1140,525],[905,866]]],
+ ['Blueberry','A juicy contrast',[[1025,655],[1020,654],[1020,642],[962,611]]],
+ ['Kiwi','Tangy green slices',[[1255,747],[1280,755],[800,595],[1268,700]]],
+ ['Dragon fruit','Delicate, seed-speckled cubes',[[1150,781],[1045,812],[925,530],[1130,850]]],
+ ['Almond flakes','A light crunch',[[1343,772],[1248,923],[722,540],[1347,875]]],
+ ['Mint','A fresh finish',[[1204,562],[1250,630],[813,786],[1200,567]]]]
 import {guides,tour,explain,control,guestbook} from './tour.js'
 function uuid(){if(crypto.randomUUID)return crypto.randomUUID();let b=crypto.getRandomValues(new Uint8Array(16));return Array.from(b,n=>n.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')}
 const $=s=>document.querySelector(s),main=$('main'),dlg=$('dialog'),q=new URLSearchParams(location.search),staff=q.has('staff'),key=localStorage.harvestKey ||=uuid()
@@ -98,7 +108,7 @@ function home(){
  let i=data.items.find(x=>x.special&&x.available),t=table()
  return (t?'<div class="compact">'+logo+'<p>'+E(t.name)+' · '+E(t.zone)+'</p></div>':'<section class="hero"><div>'+logo+'<p>IMPHAL · MANIPUR</p><a class="button" href="#menu">View menu</a>'+btn('Order for pickup or delivery','remote','','plain')+'</div><section class="scene"><img src="/garden.jpg" alt="Harvest’s garden in Imphal">'+(data.hero?'<video muted autoplay loop playsinline poster="/garden.jpg" src="'+E(data.hero)+'" controls></video>':'')+'</section></section>')+
  (i?'<section class="special"><i>Today’s special</i><img src="'+E(i.id==='i0'?'/oats-0.webp':i.photo||'/brunch.jpg')+'" alt="">'+btn(E(i.name)+'　 '+money(i.price),'dish',i.id,'plain')+(i.model?btn('◇　View in AR','ar',i.id,'outline'):'')+'</section>':'')+
- menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos">'+thumbnails()+'</div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><div class="social"><a href="https://www.instagram.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12a11 11 0 1 0-12.8 10.85v-7.7H7.4V12h2.8V9.6c0-2.75 1.65-4.3 4.16-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.81.85-1.81 1.72V12h3.09l-.5 3.15h-2.59v7.72A11 11 0 0 0 23 12Z"/></svg>Facebook</a></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><div class="resources"><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions</a><a href="/menu.html">Printed menu</a><a href="https://anyflip.com/bookcase/hfnaw">Original menu</a><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events</a></div>'+guestbook+'<p class="fine">Harvest · v1.3.0 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
+ menu()+showcase()+'<section class="gallery"><h2>Gallery</h2><div class="photos">'+thumbnails()+'</div><h2>Events in the garden</h2><p>'+E(data.event||'Find the latest gatherings and dates on Harvest’s social pages.')+'</p><div class="social"><a href="https://www.instagram.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/harvestcafeimphal/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12a11 11 0 1 0-12.8 10.85v-7.7H7.4V12h2.8V9.6c0-2.75 1.65-4.3 4.16-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.4c-1.37 0-1.81.85-1.81 1.72V12h3.09l-.5 3.15h-2.59v7.72A11 11 0 0 0 23 12Z"/></svg>Facebook</a></div><h2>About Harvest</h2><p>A garden café and kitchen in Imphal. Take a seat on the lawn, share a plate and stay for another coffee.</p><div class="resources"><a href="https://maps.google.com/?q=Harvest+Cafe+x+Kitchen+Ghari+Imphal">Get directions</a><a href="/menu.html">Printed menu</a><a href="https://anyflip.com/bookcase/hfnaw">Original menu</a><a href="https://www.facebook.com/harvestcafeimphal/events/">Facebook events</a></div>'+guestbook+'<p class="fine">Harvest · v1.3.1 '+(!data.open?'· Preview · Online orders paused':'')+'</p></section>'+
  (data.orders.length?btn('Track orders','page','Track','track'):'')
 }
 function dish(k,ar=false,order=false){
@@ -173,9 +183,9 @@ function settings(){
 function render(){
  const r=data.role
  let views=r==='MANAGER'?['LightPOS','Kitchen','Coffee','Waiter','Sales','Menu','Settings']:r==='COUNTER'?['LightPOS','Kitchen','Coffee','Waiter']:r==='WAITER'?['Waiter','LightPOS']:r==='COFFEE'?['Coffee']:['Kitchen']
- if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.3.0</p></form>';return}
+ if(staff&&!r){main.innerHTML='<form class="card login center" id="login">'+logo+'<h2>Staff access</h2>'+pick('Role','role',['Manager','Counter','Kitchen','Coffee','Waiter'].map(x=>[x.toUpperCase(),x]))+field('Access key','password','','password','required')+submit('Sign in')+'<p>Harvest · v1.3.1</p></form>';return}
  if(staff&&!views.includes(page))page=views[0]
- const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.3.0</small></nav>':''
+ const bar=staff?'<nav><a href="/">harvest</a>'+views.map(v=>btn(v,'page',v,v===page?'':'plain')).join('')+btn('Alerts','alerts','','light')+btn('Sign out','out','','plain')+'<small>v1.3.1</small></nav>':''
  main.innerHTML=bar+(staff?'<div class="workspace">'+(page==='Sales'?report():page==='Menu'?builder():page==='Settings'?settings():stations())+'</div>':page==='Track'?'<div class="workspace">'+btn('Back to menu','page','Home','plain')+'<h2>Your orders</h2>'+btn('Enable notifications','alerts')+'<div class="grid">'+(data.orders.map(o=>ticket(o)).join('')||'No recent orders on this device.')+'</div></div>':home())+
  (bag.length&&['LightPOS','Home'].includes(page)?btn('View order · '+money(bag.reduce((s,l)=>s+l.qty*l.price,0)),'cart','','floating'):'')
 }
@@ -260,17 +270,21 @@ refresh(true)
 
 function viewer(i,demo){
  const k=i.id
+ const fresh=k==='i0'&&demo
+ if(fresh)i={...i,model:'/morning-oats-v2.glb',ios:null}
  const src=dishURL(i)
  const thumb=k==='i0'?'/oats-0.webp':i.photo||'/logo.jpg'
  modal('<section class="viewer"><small>HARVEST　 /　 3D MENU</small><h3>'+E(i.name)+' · '+money(i.price)+'</h3>'+
- '<model-viewer camera-controls touch-action="pan-y" camera-orbit="0deg '+(k==='i32'||k==='i0'?37:70)+'deg auto" exposure=".89" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="1" src="'+E(i.model)+'" '+(i.ios?'ios-src="'+E(i.ios)+'"':'')+' poster="'+E(thumb)+'" alt="'+E(i.name)+'"><button slot="ar-button">View on your table</button></model-viewer>'+
+ '<model-viewer '+(fresh?'interaction-prompt="none" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 89deg auto" min-field-of-view="10deg" max-field-of-view="40deg" field-of-view="30deg" ':'')+'camera-controls touch-action="pan-y" camera-orbit="0deg '+(fresh?45:k==='i32'||k==='i0'?37:70)+'deg auto" exposure=".89" loading="eager" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" shadow-intensity="1" src="'+E(i.model)+'" '+(i.ios?'ios-src="'+E(i.ios)+'"':'')+' poster="'+E(thumb)+'" alt="'+E(i.name)+'"><button slot="ar-button">View on your table</button></model-viewer>'+
+ (fresh?'<div class="spinTools" hidden><button class="light" type="button">Zoom in</button><button class="light" type="button">Reset</button><button type="button">Play labels</button></div>':'')+
  '<div class="hint" role="status">Loading 3D…</div><div class="transfer"><a href="'+src+'" aria-label="Open dish link">'+qr(src)+'</a><div><b>Scan with your phone</b><br>On a supported phone, tap “View on your table”, allow camera access and aim at a clear surface.</div></div>'+
- '<div class="actions">'+(demo?btn('Ingredient guide','dish',k,'light'):'')+btn('Play layers','animate','','light play')+btn('View menu','close','','plain')+'</div><small>Approx. '+i.cm+' cm · '+(demo?'Illustrative model':'Serving preview')+'</small></section>')
+ '<div class="actions">'+(demo?btn(fresh?'Photos & guide':'Ingredient guide','dish',k,'light'):'')+btn('Play layers','animate','','light play')+btn('View menu','close','','plain')+'</div><small>Approx. '+i.cm+' cm · '+(demo?'Illustrative model':'Serving preview')+'</small></section>')
  const m=dlg.querySelector('model-viewer'),hint=dlg.querySelector('.hint'),play=dlg.querySelector('.play')
  play.hidden=true
  const fail=()=>{hint.textContent='3D unavailable. Open in Safari or Chrome on a supported phone.';const image=new Image();image.src=thumb;image.className='cover';image.alt=i.name;m.replaceWith(image)}
  m.addEventListener('error',fail)
  m.addEventListener('load',()=>{
+ if(fresh&&m.isConnected)spinGuide(m)
  play.hidden=!m.availableAnimations?.length
  if(!m.canActivateAR)m.closest('.viewer').querySelector('.transfer div').innerHTML='<b>Scan with a compatible phone</b><br>On this device, explore the dish in 3D. For camera AR, try Safari on iPhone or Chrome on an AR-enabled Android phone.'
  hint.textContent='Drag to rotate · Pinch to zoom'+(m.canActivateAR?'':' · Camera AR requires a supported phone.')
@@ -284,15 +298,7 @@ function viewer(i,demo){
 // Ingredient coordinates in the original 2048 × 1365 photographs.
 function oats(i){
  const views=['Front','Detail','Reverse','Above']
- const notes=[
- ['Oats & yoghurt','Creamy overnight oats',[[620,696],[600,720],[638,815],[600,775]]],
- ['Banana','Soft, overlapping slices',[[763,563],[796,560],[1260,767],[750,665]]],
- ['Strawberry','A bright, tart bite',[[896,803],[827,760],[1140,525],[905,866]]],
- ['Blueberry','A juicy contrast',[[1025,655],[1020,654],[1020,642],[962,611]]],
- ['Kiwi','Tangy green slices',[[1255,747],[1280,755],[800,595],[1268,700]]],
- ['Dragon fruit','Delicate, seed-speckled cubes',[[1150,781],[1045,812],[925,530],[1130,850]]],
- ['Almond flakes','A light crunch',[[1343,772],[1248,923],[722,540],[1347,875]]],
- ['Mint','A fresh finish',[[1204,562],[1250,630],[813,786],[1200,567]]]]
+ const notes=oatsNotes
  modal(`<section class="oats">
  <small>HARVEST　 /　 BREAKFAST</small><h3>${E(i.name)} · ${money(i.price)}</h3>
  <div class="bowl"><img alt="" draggable="false"><div class="pin"></div>
@@ -389,4 +395,48 @@ function oats(i){
  }
  dlg.addEventListener('close',()=>{clearTimeout(timer);request++},{once:true})
  select(0,!reduced)
+}
+
+function spinGuide(m){
+ const tools=m.parentNode.querySelector('.spinTools')
+ tools.hidden=false
+ const [zoom,reset,guide]=tools.children
+ zoom.onclick=()=>{m.fieldOfView=Math.max(10,m.getFieldOfView()*.73)+'deg'}
+ reset.onclick=()=>{
+  m.cameraTarget='auto auto auto'
+  m.cameraOrbit='0deg 45deg auto'
+  m.fieldOfView='30deg'
+ }
+ let tick,step=0
+ const pins=oatsNotes.map(([name,desc,coords],index)=>{
+  const p=document.createElement('span')
+  p.slot='hotspot-oat-'+index
+  const pos=point(...coords[3])
+  pos[1]+=.002
+  p.dataset.position=pos.map(x=>x+'m').join(' ')
+  p.dataset.normal='0m 1m 0m'
+  p.className='oatPin'
+  p.setAttribute("aria-label",name)
+  p.hidden=true
+  m.append(p)
+  return p
+ })
+ function stop(){
+  clearTimeout(tick)
+  pins.forEach(p=>p.hidden=true)
+  step=0;guide.textContent='Play labels'
+ }
+ function next(){
+  if(!m.isConnected||!dlg.open||step>=pins.length)return stop()
+  pins.forEach((p,j)=>p.hidden=j!==step)
+  step++
+  tick=setTimeout(next,2600)
+ }
+ guide.onclick=()=>{
+  if(step)return stop()
+  reset.onclick()
+  guide.textContent='Hide labels'
+  next()
+ }
+ dlg.addEventListener('close',stop,{once:true})
 }
